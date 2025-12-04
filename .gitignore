@@ -1,0 +1,24 @@
+# Binaries
+/api
+/main
+
+# Config
+.env
+config.yaml
+
+# Logs
+logs/
+*.log
+
+# Vendor
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
