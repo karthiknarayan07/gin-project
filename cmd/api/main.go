@@ -38,9 +38,12 @@ func main() {
 	}
 
 	// Auto Migrate (For demonstration, be careful in production)
-	if err := database.AutoMigrate(&domain.User{}); err != nil {
+	if err := database.AutoMigrate(&domain.User{}, &domain.Role{}, &domain.Permission{}, &domain.Sale{}, &domain.Purchase{}); err != nil {
 		logger.Log.Fatal("Failed to migrate database", zap.Error(err))
 	}
+
+	// Seed Data
+	db.SeedRolesAndAdmin(database)
 
 	// 4. Init Server
 	srv := server.NewServer(cfg, database)

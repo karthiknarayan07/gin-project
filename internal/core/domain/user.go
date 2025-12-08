@@ -15,8 +15,9 @@ type User struct {
 	Name     string `gorm:"size:255;not null" json:"name"`
 	Email    string `gorm:"size:255;not null;uniqueIndex" json:"email"`
 	Password string `gorm:"size:255;not null" json:"-"`
-	Role     string `gorm:"size:50;default:'user'" json:"role"`
 	IsActive bool   `gorm:"default:true" json:"is_active"`
+
+	Roles []Role `gorm:"many2many:user_roles;" json:"roles"`
 }
 
 // TableName overrides the table name used by User to `users`
